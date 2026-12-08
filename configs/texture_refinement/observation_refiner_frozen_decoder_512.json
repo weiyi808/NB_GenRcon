@@ -1,0 +1,53 @@
+{
+  "models": {
+    "refiner": {
+      "name": "ObservationTextureRefiner",
+      "args": {
+        "hidden_channels": 128,
+        "reliability_channels": 4,
+        "max_delta": 0.5
+      }
+    }
+  },
+  "dataset": {
+    "name": "ObservationTextureCacheDataset",
+    "args": {
+      "max_points": 250000,
+      "seed": 42,
+      "require_metadata": true
+    }
+  },
+  "trainer": {
+    "name": "ObservationTextureRefinementTrainer",
+    "args": {
+      "max_steps": 30000,
+      "batch_size_per_gpu": 1,
+      "batch_split": 1,
+      "num_workers_per_gpu": 2,
+      "optimizer": {
+        "name": "AdamW",
+        "args": {
+          "lr": 0.0001,
+          "weight_decay": 0.01
+        }
+      },
+      "ema_rate": [
+        0.999
+      ],
+      "mix_precision_mode": "amp",
+      "mix_precision_dtype": "float16",
+      "grad_clip": 1.0,
+      "snapshot_batch_size": 1,
+      "i_print": 20,
+      "i_log": 20,
+      "i_sample": 500,
+      "i_save": 1000,
+      "loss_weights": {
+        "rgb_weight": 1.0,
+        "gradient_weight": 0.5,
+        "gate_weight": 0.05,
+        "preserve_weight": 2.0
+      }
+    }
+  }
+}
